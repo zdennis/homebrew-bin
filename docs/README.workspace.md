@@ -45,7 +45,7 @@ workspace stop --all
 | `ask` | Record a question an unattended agent hit, with its default; list/answer them (this workspace's, or `ask [WS]`) |
 | `binding` | Bind a pane to a workflow run, PR review or play, so it survives `/clear` and compaction |
 | `capabilities` | Print what this CLI supports, as feature revisions (for scripts and the UI) |
-| `capture` | Print a tmux pane's scrollback buffer to stdout |
+| `capture` | Print a tmux pane's scrollback buffer to stdout; `--json` gives one capped, machine-readable read of the named pane, and `--follow --json` streams line diffs as the pane changes |
 | `cleanup` | Detect and remove zombie sessions from state (`--dry-run` reports only) |
 | `cockpit` | A full-pane, live view of the digest's open situations, with keys to focus, peek, resume, approve, mark inbox items done and answer asks; `--once` prints one frame |
 | `config` | Show, validate, set, get, unset, edit or describe project or global configuration; `get` notes when another config layer holds the value |
