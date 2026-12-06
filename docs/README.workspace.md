@@ -52,6 +52,7 @@ workspace stop --all
 | `daemon` | List, show, restart (one or all), read the log of agent daemons, or `watch` a workspace's workflow runs as they happen |
 | `deactivate` | Deactivate Claude in a project's tmux pane (sends Ctrl-C) |
 | `dev` | Start, stop, or inspect the repo's single dev environment (`devenv` lock) |
+| `digest` | What needs you, by cause: the event streams folded into stuck, need, default, fyi, progress and done situations, as readable lines, a one-line strip (`--strip`), JSON or a followed stream of changes (`--follow`) |
 | `dir [project]` | Print the root directory of a workspace project (default: the current one) |
 | `doctor` | Check that all required dependencies are installed and the skill links are sound (`--fix` repairs them); also warns when the scheduled `workflow sweep` is not installed, its last pass is stale, or its plist is out of date |
 | `event-log` | Show or compact the append-only event log of state changes and agent activity |
