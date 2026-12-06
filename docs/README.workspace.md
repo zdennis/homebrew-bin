@@ -40,6 +40,7 @@ workspace stop --all
 | `agent` | Drive a workspace agent: `agent run "prompt"`, `agent status request\|post` |
 | `agent-run` | Send a message to a running agent, or type into a pane (command, inject, restart, send); `send --when-idle` queues it until the agent's turn ends, `--clear-first` clears the conversation before typing, and `queue list`/`queue cancel` manage queued prompts |
 | `agentd` | Run the long-lived workspace agent daemon for a project, or replace it (`agentd restart`); it recovers a Claude Code agent whose turn ended on an API error (`agent.recovery.enabled`, on by default) |
+| `ai` | Show a workspace's AI panes and the command that would restart each (`list`, `status`), or restart one (`restart`): the agent daemon stops the agent and types its kind's resume line, so the conversation picks up where it left off (`--pane`, `--force` yields to an unsubmitted draft or a mid-turn agent, `--resume ID`, `--wait`, `--timeout`); the fresh-conversation variant is `agent-run restart` |
 | `alfred` | Manage the Alfred workflow for workspace focus |
 | `ask` | Record a question an unattended agent hit, with its default; list/answer them (this workspace's, or `ask [WS]`) |
 | `binding` | Bind a pane to a workflow run, PR review or play, so it survives `/clear` and compaction |
@@ -106,6 +107,7 @@ workspace stop --all
 | `statusline` | Render Claude Code's status line (install as its statusLine command) |
 | `step` | For the agent on a workflow step: report on it (`done`), see what it is (`status`), prove a test fails before the fix (`expect-fail`), or check that every requirement ID is covered (`check-ids`) |
 | `stop` | Stop a workspace and its tmux session (default: the current one; `--all` for every active one), then close its iTerm window |
+| `template` | Manage tmuxinator templates, the layout files new configs render from: list/show/path/variables/render/validate/diff them, `apply`/`adopt` them across workspaces (with backup and `--rollback-all-on-error`), `backup`/`backups list`/`backups prune`/`restore` them, and `new`/`edit`/`use`/`export`/`import` them |
 | `ticket` | Look up a ticket the way `start` reads it (`show`), or list yours (`list`) |
 | `tile` | Tile windows across the screen (`--all` for all projects) |
 | `tmux` | Show a workspace's tmuxinator file as windows and panes |
