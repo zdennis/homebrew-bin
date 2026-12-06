@@ -47,6 +47,7 @@ workspace stop --all
 | `capabilities` | Print what this CLI supports, as feature revisions (for scripts and the UI) |
 | `capture` | Print a tmux pane's scrollback buffer to stdout |
 | `cleanup` | Detect and remove zombie sessions from state (`--dry-run` reports only) |
+| `cockpit` | A full-pane, live view of the digest's open situations, with keys to focus, peek, resume, approve, mark inbox items done and answer asks; `--once` prints one frame |
 | `config` | Show, validate, set, get, unset, edit or describe project or global configuration; `get` notes when another config layer holds the value |
 | `current` | Print the workspace project name for the current directory |
 | `daemon` | List, show, restart (one or all), read the log of agent daemons, or `watch` a workspace's workflow runs as they happen |
