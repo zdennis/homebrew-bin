@@ -68,7 +68,7 @@ workspace stop --all
 | `init` | Install tmuxinator templates and create workspace config directory (`--workflow-sources` lists workflow sources in the global config) |
 | `instructions` | Print the instructions built from library packs (`binding`, `orchestrator`, `commits`, `review`, `notes`, `handoff`, `dev`, `implementation-plan`, `research`, `spine`, `promote`, `report`, `plan-review`) |
 | `journey` | Another name for `spine` |
-| `kill [key/url/branch]` | Kill a worktree project, remove its worktree and the branch `start` made (default: the current one; `--delete-remote` also deletes the merged remote branch) |
+| `kill [key/url/branch]` | Kill a worktree project, remove its worktree and the branch `start` made (default: the current one; `--delete-remote` also deletes the merged remote branch); also closes its open inbox items and questions |
 | `launch <projects...>` | Launch tmuxinator projects in iTerm2 windows, or headless in plain tmux; updates a stopped workspace's agent pane to the configured command first (with a backup) and installs the agent's session hooks before the agent pane starts |
 | `layout` | Save/restore tmux pane layouts (auto-saved before resize) |
 | `library` (`lib`) | Store named plays, prompts, recipes, agents and skills, globally or per project, beside the built-in packs |
@@ -83,7 +83,7 @@ workspace stop --all
 | `pr` | Open a pull request for a workspace's branch without finishing it (`pr create`), or list its review threads, reviews and failing checks (`pr feedback`) |
 | `projects` | Group workspaces by repository: main checkout plus worktrees (`list`, `list --git`, `show`, `members`, `stop`, `kill`) |
 | `promote [branch]` | Move a main checkout's uncommitted changes and branch commits into a new worktree workspace, leaving the main checkout clean |
-| `prune` | Remove worktree projects whose PR is closed or merged |
+| `prune` | Remove worktree projects whose PR is closed or merged, closing their open inbox items and questions |
 | `push` | Push a workspace's branch to origin (a `pr-N` checkout to its pull request's head, after checking it with gh), forcing with a lease only after a rebase; errors say whether a retry can help |
 | `reactivate` | Reactivate Claude in a project's tmux pane |
 | `rebase` | Rebase a workspace's branch onto the default branch (`--onto local\|update\|remote\|upstream`) |
