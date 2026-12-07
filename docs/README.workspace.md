@@ -82,6 +82,7 @@ workspace stop --all
 | `pipeline` | Deprecated (use `workflow`): inspect and drive a project's agent pipeline |
 | `plan` | Show and run a workspace's plan (`IMPLEMENTATION_PLAN.md`): `status`, `path`, `show`, `init`, `start`, `pause`, `delete` |
 | `pr` | Open a pull request for a workspace's branch without finishing it (`pr create`), or list its review threads, reviews and failing checks (`pr feedback`) |
+| `project` | Manage a repository's project defaults, one file per repository that seeds a new project's settings: `defaults` compares it with the project's settings, `defaults install` copies it in, `defaults export` writes the settings out as it; `add` and `start` install it when a project has no settings yet (`project.defaults_dir` config) |
 | `projects` | Group workspaces by repository: main checkout plus worktrees (`list`, `list --git`, `show`, `members`, `stop`, `kill`) |
 | `promote [branch]` | Move a main checkout's uncommitted changes and branch commits into a new worktree workspace, leaving the main checkout clean |
 | `prune` | Remove worktree projects whose PR is closed or merged, closing their open inbox items and questions |
