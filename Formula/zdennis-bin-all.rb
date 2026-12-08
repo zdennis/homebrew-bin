@@ -1,8 +1,8 @@
 class ZdennisBinAll < Formula
   desc "Install all zdennis/bin tools"
   homepage "https://github.com/zdennis/bin"
-  url "https://raw.githubusercontent.com/zdennis/bin/zdennis-bin-all-v1.136.2/bin/zdennis-bin-all"
-  sha256 "93a514a1baf14bff0dc13ee4dfb72b07139b8d86627c682fb1daf27e8b5e5703"
+  url "https://raw.githubusercontent.com/zdennis/bin/zdennis-bin-all-v1.136.3/bin/zdennis-bin-all"
+  sha256 "e469c193c5344fb8d8ca8702eb15cdb7605473cb9e6476ab66e37e28f2a82530"
   license "MIT"
 
   depends_on "zdennis/bin/alias-directory"
