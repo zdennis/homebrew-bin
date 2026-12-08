@@ -72,7 +72,7 @@ workspace stop --all
 | `kill [key/url/branch]` | Kill a worktree project, remove its worktree and the branch `start` made (default: the current one; `--delete-remote` also deletes the merged remote branch); also closes its open inbox items and questions |
 | `launch <projects...>` | Launch tmuxinator projects in iTerm2 windows, or headless in plain tmux; updates a stopped workspace's agent pane to the configured command first (with a backup) and installs the agent's session hooks before the agent pane starts |
 | `layout` | Save/restore tmux pane layouts (auto-saved before resize) |
-| `library` (`lib`) | Store named plays, prompts, recipes, agents and skills, globally or per project, beside the built-in packs |
+| `library` (`lib`) | Store named plays, prompts, recipes, agents and skills, globally or per project, beside the built-in packs (`list`, `show`, `info`, `add`, `update`, `remove`, `install`, `uninstall`, `installed`); `sync` installs every entry a `library.sources` entry fetches into the global store (`--source N`, `--force`, `--dry-run`) |
 | `list` | List active projects (`--all` for all available) |
 | `list-projects` | Alias for `list --all` |
 | `lock` | Acquire, release, inspect, or clear a shared repo-wide lock |
