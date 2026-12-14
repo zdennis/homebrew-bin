@@ -44,6 +44,7 @@ workspace stop --all
 | `alfred` | Manage the Alfred workflow for workspace focus |
 | `ask` | Record a question an unattended agent hit, with its default; list/answer them (this workspace's, or `ask [WS]`) |
 | `binding` | Bind a pane to a workflow run, PR review or play, so it survives `/clear` and compaction |
+| `bundle` | Install a team's workflows, step libraries, library entries and project settings from one directory or one GitHub commit (`bundle install`, which lists every new or changed command and writes nothing until `--yes`); `bundle list` names what is missing or edited, `bundle remove` takes out only what the bundle installed; hooks, allow rules and settings that loosen a permission are refused |
 | `capabilities` | Print what this CLI supports, as feature revisions (for scripts and the UI) |
 | `capture` | Print a tmux pane's scrollback buffer to stdout; `--json` gives one capped, machine-readable read of the named pane, and `--follow --json` streams line diffs as the pane changes |
 | `cleanup` | Detect and remove zombie sessions from state (`--dry-run` reports only); `--leftovers` instead closes the questions, inbox items and queue items of workspaces that no longer exist (not undoable, so try `--leftovers --dry-run` first) |
@@ -55,7 +56,7 @@ workspace stop --all
 | `dev` | Start, stop, or inspect the repo's single dev environment (`devenv` lock) |
 | `digest` | What needs you, by cause: the event streams folded into stuck, need, default, fyi, progress and done situations, as readable lines, a one-line strip (`--strip`), JSON or a followed stream of changes (`--follow`) |
 | `dir [project]` | Print the root directory of a workspace project (default: the current one) |
-| `doctor` | Check that all required dependencies are installed and the skill links are sound (`--fix` repairs them); also warns when the scheduled `workflow sweep` is not installed, its last pass is stale, or its plist is out of date, and when `alerts.notify` or `alerts.workflow` is unset so a stopped run would tell nobody |
+| `doctor` | Check that all required dependencies are installed and the skill links are sound (`--fix` repairs them); also warns when the scheduled `workflow sweep` is not installed, its last pass is stale, or its plist is out of date, and when `alerts.notify` or `alerts.workflow` is unset so a stopped run would tell nobody, and names installed bundles with missing parts or an unfinished install |
 | `event-log` | Show or compact the append-only event log of state changes and agent activity |
 | `events` | Read or follow the event log and every agent's hook events as one stream |
 | `fan-out` | Send one message to the main agent pane of every running workspace whose name matches (`--name-matches`, repeatable; none means all), queued until each agent is idle; skips your own pane and run-owned panes (`--include-runs`), `--dry-run` lists the targets, `--json` gives a row per workspace |
@@ -104,7 +105,7 @@ workspace stop --all
 | `sessions` | Show coding-agent sessions and sub-agents running in a project's panes |
 | `set-command <project> <cmd> --pane N` | Set the shell command for a pane in a project config |
 | `shell-init` | Print shell functions to load from your rc file: `wf` and `wfp` start a workflow in one command, plus tab completion for zsh and bash |
-| `self-update` | After upgrading workspace, restart every agent daemon and re-install the library and workflow sources, and write summary lines for finished runs that lack one (`workflow learn backfill`); keeps going past a failed step and reports each one (`--json` envelope, partial exit 3, failed exit 1) |
+| `self-update` | After upgrading workspace, restart every agent daemon and re-install the library and workflow sources and installed bundles (a bundle whose commands changed waits for `--yes`), and write summary lines for finished runs that lack one (`workflow learn backfill`); keeps going past a failed step and reports each one (`--json` envelope, partial exit 3, failed exit 1) |
 | `snapshot` | Print everything a UI polls (projects, panes, git, questions, locks, dev) as one JSON document |
 | `skills` | Link the workspace skills into your coding agents (`install`, `--install-all`), or remove the links (`uninstall`) |
 | `spine` | Read and set a workspace's stages (stage files in its notes directory): show, init, set status, tick a checklist, record a check verdict, start an agent on a stage |
