@@ -1,8 +1,8 @@
 class Workspace < Formula
   desc "Manage tmuxinator-based development workspaces in iTerm2"
   homepage "https://github.com/zdennis/workspace"
-  url "https://github.com/zdennis/workspace/archive/refs/tags/v0.244.0.tar.gz"
-  sha256 "381b9119bce5ed70cd2f3eb079a45fd2a5817c7488bea56316d9d250493f3ea3"
+  url "https://github.com/zdennis/workspace/archive/refs/tags/v0.245.0.tar.gz"
+  sha256 "eadd61f88eda8461bc0900cb3536d17bff071694e0826fa18580f525be3d1b4f"
   license "MIT"
 
   depends_on :macos
