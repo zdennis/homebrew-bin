@@ -55,7 +55,7 @@ workspace stop --all
 | `dev` | Start, stop, or inspect the repo's single dev environment (`devenv` lock) |
 | `digest` | What needs you, by cause: the event streams folded into stuck, need, default, fyi, progress and done situations, as readable lines, a one-line strip (`--strip`), JSON or a followed stream of changes (`--follow`) |
 | `dir [project]` | Print the root directory of a workspace project (default: the current one) |
-| `doctor` | Check that all required dependencies are installed and the skill links are sound (`--fix` repairs them); also warns when the scheduled `workflow sweep` is not installed, its last pass is stale, or its plist is out of date |
+| `doctor` | Check that all required dependencies are installed and the skill links are sound (`--fix` repairs them); also warns when the scheduled `workflow sweep` is not installed, its last pass is stale, or its plist is out of date, and when `alerts.notify` or `alerts.workflow` is unset so a stopped run would tell nobody |
 | `event-log` | Show or compact the append-only event log of state changes and agent activity |
 | `events` | Read or follow the event log and every agent's hook events as one stream |
 | `fan-out` | Send one message to the main agent pane of every running workspace whose name matches (`--name-matches`, repeatable; none means all), queued until each agent is idle; skips your own pane and run-owned panes (`--include-runs`), `--dry-run` lists the targets, `--json` gives a row per workspace |
