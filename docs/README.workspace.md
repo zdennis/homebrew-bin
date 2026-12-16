@@ -71,7 +71,7 @@ workspace stop --all
 | `instructions` | Print the instructions built from library packs (`binding`, `orchestrator`, `commits`, `review`, `notes`, `handoff`, `dev`, `implementation-plan`, `research`, `spine`, `promote`, `report`, `plan-review`) |
 | `journey` | Another name for `spine` |
 | `kill [key/url/branch]` | Kill a worktree project, remove its worktree and the branch `start` made (default: the current one; `--delete-remote` also deletes the merged remote branch); also closes its open inbox items and questions |
-| `launch <projects...>` | Launch tmuxinator projects in iTerm2 windows, or headless in plain tmux; updates a stopped workspace's agent pane to the configured command first (with a backup) and installs the agent's session hooks before the agent pane starts |
+| `launch <projects...>` | Launch tmuxinator projects in iTerm2 windows, or headless in plain tmux; a workspace already running has its window brought to the front instead of being typed into, and already-open windows stay where they are unless `--arrange`; updates a stopped workspace's agent pane to the configured command first (with a backup) and installs the agent's session hooks before the agent pane starts |
 | `layout` | Save/restore tmux pane layouts (auto-saved before resize) |
 | `library` (`lib`) | Store named plays, prompts, recipes, agents and skills, globally or per project, beside the built-in packs (`list`, `show`, `info`, `add`, `update`, `remove`, `install`, `uninstall`, `installed`); with a REF, `install` copies a skill or agent into a checkout (`--user`, `--from`, `--force`), and REF-less it installs every entry a `library.sources` entry fetches into the global store (`--source N`, `--force`, `--dry-run`) |
 | `list` | List active projects (`--all` for all available) |
@@ -140,7 +140,11 @@ workspace stop --all
 | Option | Description |
 |--------|-------------|
 | `--reattach` | Reattach to existing tmux sessions, preserving state |
-| `--prompt PROMPT` | Send an initial prompt to Claude in each project |
+| `--arrange` | Tile every window for this launch, already-open ones included, ignoring the window positions saved when they were stopped |
+| `--prompt PROMPT` | Send an initial prompt to the coding agent in each project, once it is ready (up to 60s; `--prompt-timeout` adjusts) |
+| `--play NAME[,NAME...]` | Point each project's agent at library plays before any `--prompt` text |
+| `--pack NAME` | Also send a library pack's text with the first prompt (repeatable); `--no-packs` sends none |
+| `--[no-]handoff` | Send (or never send) the handoff pack, whatever `handoff.auto` says |
 
 ### init options
 
@@ -156,6 +160,9 @@ workspace stop --all
 ```bash
 # Launch multiple projects with window arrangement
 workspace launch my-notes work-notes billing
+
+# Re-arrange already-open windows too
+workspace launch --arrange my-notes work-notes billing
 
 # Launch with a Claude prompt
 workspace launch my-project --prompt "Review the latest changes"
