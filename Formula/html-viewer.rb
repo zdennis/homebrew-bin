@@ -1,8 +1,8 @@
 class HtmlViewer < Formula
   desc "Always-on-top macOS window for viewing HTML, Markdown files and URLs from the CLI"
   homepage "https://github.com/zdennis/html-viewer"
-  url "https://github.com/zdennis/html-viewer/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "a654b5a6897489f7c1de8003b86c752ca7040cf59fcb2c0db09b51eca9fbea94"
+  url "https://github.com/zdennis/html-viewer/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "0934d822903ab90902d7552ec8277475e78ab575dd7db0291287e6b4a7f5cf57"
   license "MIT"
 
   # Keep @rpath install names intact so Homebrew's relocation doesn't rewrite
